@@ -14,13 +14,13 @@ file = path(__file__).parent / "13.Data Penjualan (Latihan).xlsx"
 @st.cache_data
 def load_data():
   waktu = pd.read_excel(file, sheet_name="Dimensi Waktu")
-  produk  pd.read_excel(file, sheet_name="Dimensi Produk")
-  cabang pd.read_excel(file, sheet_name="Dimensi Cabang")
-  fakta pd.read_excel(file, sheet_name="Fakta Penjualan")
+  produk = pd.read_excel(file, sheet_name="Dimensi Produk")
+  cabang = pd.read_excel(file, sheet_name="Dimensi Cabang")
+  fakta = pd.read_excel(file, sheet_name="Fakta Penjualan")
   #Mengabungkan Tabel
   data = fakta.merge (waktu, on="ID Waktu", validate="many_to_one")
-  data  data.merge(produk, on="ID Produk", validate="many_to_one")
-  data  data.merge(cabang, on="ID Cabang", validate="many_to_one")
+  data = data.merge(produk, on="ID Produk", validate="many_to_one")
+  data = data.merge(cabang, on="ID Cabang", validate="many_to_one")
   return data
 data = load_data()
 

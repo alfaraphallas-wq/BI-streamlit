@@ -48,7 +48,7 @@ col2.metric("Jumlah Produk Terjual", format_angka (total_unit) + "unit", border=
 bulanan = df.groupby("Bulan", as_index=False)["Total Penjualan"].sum()
 bulanan = bulanan.sort_values("Bulan")
 bulanan ["Bulan"] = bulanan["Bulan"].str.split("-").str[-1]
-bulanan ["Penjualan (Juta)"] = (bulanan ["Total Penjualan") / 1000000)
+bulanan["Penjualan (Juta)"] = bulanan["Total Penjualan"] / 1000000
 
 #Agregasi Penjualan per Produk
 per_produk = df.groupby ("Nama Produk", as_index=False) ["Total Penjualan"].sum()

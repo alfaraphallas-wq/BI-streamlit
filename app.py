@@ -55,7 +55,7 @@ per_produk = df.groupby ("Nama Produk", as_index=False) ["Total Penjualan"].sum(
 per_produk["Penjualan (Juta)"] = per_produk["Total Penjualan"] / 1000000
 
 #Membuat Grafik
- coll, col2 = st.columns(2)
+coll, col2 = st.columns(2)
 # Grafik 1: Line Chart
 with coll:
 st.subheader("Tren Penjualan Bulanan")
